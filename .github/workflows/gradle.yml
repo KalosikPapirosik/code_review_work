@@ -32,6 +32,10 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
+      - name: Make gradlew executable
+        if: runner.os != 'Windows'
+        run: chmod +x gradlew
+
       - name: Build and test with Gradle Wrapper
         run: ./gradlew build
         shell: bash
